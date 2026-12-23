@@ -28,6 +28,8 @@ jobs:
           else
             echo "::warning::Tidak ada file suara, video akan bisu"
           fi
+      - name: Pasang ffmpeg
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Sesuaikan durasi dan bagi tugas
         id: p
         run: |
